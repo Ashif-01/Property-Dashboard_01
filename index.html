@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; }
+        .dashboard { max-width: 800px; margin: auto; }
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; }
+        .unit { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .paid { color: green; font-weight: bold; }
+        .unpaid { color: red; font-weight: bold; }
+        button { padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>Property Management Dashboard</h1>
+        
+        <div class="card">
+            <h2>Unit Status</h2>
+            <div id="unit-list"></div>
+        </div>
+
+        <div class="card">
+            <h2>Log Maintenance Request</h2>
+            <input type="text" id="issue" placeholder="Describe issue..." style="padding: 10px; width: 70%;">
+            <button onclick="logIssue()">Submit</button>
+            <p id="log-message" style="color: green; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <script>
+        const units = [
+            { id: 1, family: "Family A", rentStatus: "Paid" },
+            { id: 2, family: "Family B", rentStatus: "Unpaid" },
+            { id: 3, family: "Family C", rentStatus: "Paid" }
+        ];
+
+        function renderUnits() {
+            const list = document.getElementById('unit-list');
+            list.innerHTML = '';
+            units.forEach(unit => {
+                const div = document.createElement('div');
+                div.className = 'unit';
+                const statusClass = unit.rentStatus === 'Paid' ? 'paid' : 'unpaid';
+                div.innerHTML = `<span>Unit ${unit.id} (${unit.family})</span> <span class="${statusClass}">${unit.rentStatus}</span>`;
+                list.appendChild(div);
+            });
+        }
+
+        function logIssue() {
+            const issue = document.getElementById('issue').value;
+            if(issue) {
+                document.getElementById('log-message').innerText = "Request logged successfully!";
+                document.getElementById('issue').value = '';
+            }
+        }
+
+        renderUnits();
+    </script>
+</body>
+</html>
